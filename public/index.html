@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Agent</title>
+    <link rel="stylesheet" href="/static/styles.css?v=3" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <div class="topbar">
+          <div>
+            <h1>Voice Agent</h1>
+            <p>Speak, search, and hear the answer.</p>
+          </div>
+          <div class="status" id="status">Ready</div>
+        </div>
+
+        <div class="orb" id="orb" aria-hidden="true">
+          <span></span>
+        </div>
+
+        <div class="controls">
+          <button id="recordButton" type="button">
+            <span class="icon" aria-hidden="true">REC</span>
+            <span>Start listening</span>
+          </button>
+          <button id="stopButton" type="button" disabled>
+            <span class="icon" aria-hidden="true">STOP</span>
+            <span>Stop</span>
+          </button>
+        </div>
+
+        <div class="conversation" aria-live="polite">
+          <article>
+            <h2>You said</h2>
+            <p id="transcript">No recording yet.</p>
+          </article>
+          <article>
+            <h2>Agent replied</h2>
+            <p id="answer">The response will appear here.</p>
+            <div id="citations" class="citations"></div>
+          </article>
+        </div>
+
+        <audio id="replyAudio" controls></audio>
+      </section>
+    </main>
+    <script src="/static/app.js?v=3" type="module"></script>
+  </body>
+</html>
